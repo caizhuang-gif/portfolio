@@ -1,14 +1,53 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<style>
+dialog:not([open]) { display:none!important }
+#connection-hint { position:fixed; z-index:9999; inset:auto 12px max(18px,env(safe-area-inset-bottom)); max-width:420px; margin:auto; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 18px; border-radius:16px; box-shadow:0 3px 32px #0002; background:#18181cf5; color:#fff; font:14px/1.6 system-ui,sans-serif }
+#connection-hint a { color:#fff; text-decoration:underline; text-underline-offset:4px }
+</style>
+<script>
+(function () {
+  var timer, failed = false;
+  function hint() {
+    if (!document.body || document.getElementById('connection-hint')) return;
+    var message = document.createElement('div');
+    message.id='connection-hint';
+    message.setAttribute('role','status');
+    message.innerHTML='<span>部分内容还没加载好</span><a href="">重新加载</a><a href="../#work">返回目录</a>';
+    message.querySelector('a').onclick = function (e) { e.preventDefault(); location.reload() };
+    document.body.appendChild(message);
+  }
+  timer = setTimeout(hint,8000);
+  document.addEventListener('error',function (e) {
+    var node = e.target;
+    if (node.tagName==='SCRIPT' || (node.tagName==='LINK' && node.rel==='stylesheet')) {
+      failed=true;
+      hint();
+    } else if (node.tagName==='IMG' && node.parentElement && node.parentElement.tagName==='PICTURE' && node.currentSrc.indexOf('/media/mobile/')!==-1) {
+      var source=node.parentElement.querySelector('source');
+      if(source) source.remove();
+    } else if(node.tagName==='IMG' && /\/previews\/2-[23]\.avif$/.test(node.src)) {
+      node.src=node.src.replace('/media/','/media/mobile/').replace('.avif','.webp');
+    }
+  }, true);
+  document.addEventListener('DOMContentLoaded',function () {
+    clearTimeout(timer);
+    if (failed) return hint();
+    var note=document.getElementById('connection-hint');
+    if (note) note.remove();
+  });
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14372a"><meta name="robots" content="noindex">
+<link rel="preload" as="image" media="(max-width: 760px), (pointer: coarse)" href="../media/mobile/eliving/cycling.webp" fetchpriority="high">
 <title>ELIVING 益灵 · 氨糖橙味泡腾片品牌与电商设计 — 张才壮</title>
-  <script type="module" crossorigin src="../assets/eliving-Dkfz6Fcq.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/folder-transition-D2Wuu8Z2.js">
-  <link rel="modulepreload" crossorigin href="../assets/story-C6JRHyjm.js">
-  <link rel="stylesheet" crossorigin href="../assets/folder-transition-DvMeq1fe.css">
-  <link rel="stylesheet" crossorigin href="../assets/eliving-CP714LDD.css">
+  <script type="module" crossorigin src="../assets/eliving-DqykqR2B.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/folder-transition-CTnGRVEY.js">
+  <link rel="modulepreload" crossorigin href="../assets/story-D2oYIVD8.js">
+  <link rel="stylesheet" crossorigin href="../assets/folder-transition-C0dIWzML.css">
+  <link rel="stylesheet" crossorigin href="../assets/eliving-BWgaLeF3.css">
   <link rel="stylesheet" crossorigin href="../assets/story-B6xGY2mS.css">
 </head>
 <body>
@@ -31,9 +70,9 @@
   <section id="intro" aria-label="益灵运动营养">
     <div class="cover" role="group" aria-label="户外骑行系列">
       <div class="film">
-        <img class="shot current" src="../media/eliving/cycling.avif" width="1945" height="1010" fetchpriority="high" alt="三位骑行伙伴穿行在林荫路上">
-        <img class="shot" src="../media/eliving/cycling-road.avif" width="1968" height="1116" fetchpriority="low" alt="骑行队伍沿着林间公路前行">
-        <img class="shot" src="../media/eliving/cycling-sun.avif" width="1924" height="1090" fetchpriority="low" alt="骑手在斑驳的阳光下转弯">
+        <picture><source media="(max-width: 760px), (pointer: coarse)" srcset="../media/mobile/eliving/cycling.webp"><img class="shot current" src="../media/eliving/cycling.avif" width="1945" height="1010" fetchpriority="high" alt="三位骑行伙伴穿行在林荫路上"></picture>
+        <picture><source media="(max-width: 760px), (pointer: coarse)" srcset="../media/mobile/eliving/cycling-road.webp"><img class="shot" src="../media/eliving/cycling-road.avif" width="1968" height="1116" fetchpriority="low" alt="骑行队伍沿着林间公路前行"></picture>
+        <picture><source media="(max-width: 760px), (pointer: coarse)" srcset="../media/mobile/eliving/cycling-sun.webp"><img class="shot" src="../media/eliving/cycling-sun.avif" width="1924" height="1090" fetchpriority="low" alt="骑手在斑驳的阳光下转弯"></picture>
       </div>
       <h1>
         <span class="visually-hidden">ELIVING 益灵</span>
@@ -63,7 +102,7 @@
         <h2 id="brand-title">撑住热爱，<br>肆意自在。</h2>
         <p>益灵是为户外运动爱好者打造的运动营养品牌。从骑行到徒步，关注日常营养补给与关节养护。</p>
       </div>
-      <div class="lodge"><img loading="lazy" src="../media/eliving/lodge.avif" width="1920" height="1080" alt="三位骑行伙伴在木屋里休息、交谈"></div>
+      <div class="lodge"><picture><source media="(max-width: 760px), (pointer: coarse)" srcset="../media/mobile/eliving/lodge.webp"><img loading="lazy" src="../media/eliving/lodge.avif" width="1920" height="1080" alt="三位骑行伙伴在木屋里休息、交谈"></picture></div>
     </section>
   </section>
   <div id="brand-case">
@@ -88,7 +127,7 @@
       <p>「运动养护、户外、年轻」是这次设计的三个关键词。骑行画面中的三个圆环，呼应了益灵标志的轮廓。</p>
       <div class="links"><button data-board="5">品牌设计方案</button><button data-board="4">项目封面</button></div>
     </div>
-    <button class="board" data-board="6"><img src="../media/works-2026/branding/03.webp" width="1920" height="1080" alt="骑行场景中的运动养护、户外与年轻三个关键词"></button>
+    <button class="board" data-board="6"><img loading="lazy" src="../media/works-2026/branding/03.webp" width="1920" height="1080" alt="骑行场景中的运动养护、户外与年轻三个关键词"></button>
   </div>
 <section id="identity">
   <div class="page">

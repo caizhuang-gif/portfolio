@@ -1,6 +1,44 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<style>
+dialog:not([open]) { display:none!important }
+#connection-hint { position:fixed; z-index:9999; inset:auto 12px max(18px,env(safe-area-inset-bottom)); max-width:420px; margin:auto; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px 18px; border-radius:16px; box-shadow:0 3px 32px #0002; background:#18181cf5; color:#fff; font:14px/1.6 system-ui,sans-serif }
+#connection-hint a { color:#fff; text-decoration:underline; text-underline-offset:4px }
+</style>
+<script>
+(function () {
+  var timer, failed = false;
+  function hint() {
+    if (!document.body || document.getElementById('connection-hint')) return;
+    var message = document.createElement('div');
+    message.id='connection-hint';
+    message.setAttribute('role','status');
+    message.innerHTML='<span>部分内容还没加载好</span><a href="">重新加载</a><a href="../#work">返回目录</a>';
+    message.querySelector('a').onclick = function (e) { e.preventDefault(); location.reload() };
+    document.body.appendChild(message);
+  }
+  timer = setTimeout(hint,8000);
+  document.addEventListener('error',function (e) {
+    var node = e.target;
+    if (node.tagName==='SCRIPT' || (node.tagName==='LINK' && node.rel==='stylesheet')) {
+      failed=true;
+      hint();
+    } else if (node.tagName==='IMG' && node.parentElement && node.parentElement.tagName==='PICTURE' && node.currentSrc.indexOf('/media/mobile/')!==-1) {
+      var source=node.parentElement.querySelector('source');
+      if(source) source.remove();
+    } else if(node.tagName==='IMG' && /\/previews\/2-[23]\.avif$/.test(node.src)) {
+      node.src=node.src.replace('/media/','/media/mobile/').replace('.avif','.webp');
+    }
+  }, true);
+  document.addEventListener('DOMContentLoaded',function () {
+    clearTimeout(timer);
+    if (failed) return hint();
+    var note=document.getElementById('connection-hint');
+    if (note) note.remove();
+  });
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f3ee"><meta name="robots" content="noindex">
 <title>产品 3D 建模渲染与电商详情页设计 — 张才壮</title>
@@ -13,11 +51,11 @@
     }), { once: true });
   }
 </script>
-  <script type="module" crossorigin src="../assets/products-DXzvTE74.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/folder-transition-D2Wuu8Z2.js">
-  <link rel="modulepreload" crossorigin href="../assets/story-C6JRHyjm.js">
-  <link rel="stylesheet" crossorigin href="../assets/folder-transition-DvMeq1fe.css">
-  <link rel="stylesheet" crossorigin href="../assets/products-a-2vBhkz.css">
+  <script type="module" crossorigin src="../assets/products-DYr5L2qn.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/folder-transition-CTnGRVEY.js">
+  <link rel="modulepreload" crossorigin href="../assets/story-D2oYIVD8.js">
+  <link rel="stylesheet" crossorigin href="../assets/folder-transition-C0dIWzML.css">
+  <link rel="stylesheet" crossorigin href="../assets/products-C3_GluQY.css">
   <link rel="stylesheet" crossorigin href="../assets/story-B6xGY2mS.css">
 </head>
 <body>
